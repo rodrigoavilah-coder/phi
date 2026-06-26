@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/rodri/Downloads/PIH_Executive_Dashboard_FIXED.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power International Holding - Executive Intelligence Platform</title>
+    <link rel="stylesheet" href="./html_phi_files/all.min.css">
+    <script src="./html_phi_files/chart.min.js.descarga"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --accent-gold: #d4af37;
+            --accent-teal: #00a8a8;
+            --bg-dark: #0f1419;
+            --surface-1: #1a2332;
+            --surface-2: #252e3b;
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc4;
+            --text-muted: #8a8f96;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a2a3a 50%, #0d1117 100%);
+            color: var(--text-primary);
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(10, 15, 25, 0.95);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 0;
+            overflow-y: auto;
+            position: relative;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .nav-section {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .nav-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            border-left-color: var(--accent-gold);
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(90deg, rgba(26, 58, 82, 0.4) 0%, rgba(0, 168, 168, 0.1) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--accent-gold);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.4) 0%, rgba(37, 46, 59, 0.3) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .kpi-card:hover {
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.6) 0%, rgba(37, 46, 59, 0.5) 100%);
+            border-color: var(--accent-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .kpi-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .kpi-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .kpi-change {
+            font-size: 11px;
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-card {
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.3) 0%, rgba(37, 46, 59, 0.2) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            min-height: 400px;
+        }
+
+        .chart-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        canvas {
+            max-height: 100%;
+        }
+
+        .table-card {
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.3) 0%, rgba(37, 46, 59, 0.2) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .data-table th {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .stat-gold { color: var(--accent-gold); font-weight: 700; }
+        .stat-teal { color: var(--accent-teal); font-weight: 700; }
+        .stat-green { color: #10b981; font-weight: 700; }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-active { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .badge-planning { background: rgba(212, 175, 55, 0.2); color: var(--accent-gold); }
+        .badge-risk { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">⚡ PIH</div>
+                <div class="tagline">Executive Intelligence Platform</div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">EXECUTIVE</div>
+                <div class="nav-item active" onclick="showPage(&#39;dashboard&#39;)"><i class="fas fa-chart-line"></i> Dashboard</div>
+                <div class="nav-item" onclick="showPage(&#39;energy&#39;)"><i class="fas fa-bolt"></i> Energy</div>
+                <div class="nav-item" onclick="showPage(&#39;construction&#39;)"><i class="fas fa-building"></i> Construction</div>
+                <div class="nav-item" onclick="showPage(&#39;real-estate&#39;)"><i class="fas fa-home"></i> Real Estate</div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">MORE SECTORS</div>
+                <div class="nav-item" onclick="showPage(&#39;telecom&#39;)"><i class="fas fa-wifi"></i> Telecom</div>
+                <div class="nav-item" onclick="showPage(&#39;agriculture&#39;)"><i class="fas fa-leaf"></i> Agriculture</div>
+                <div class="nav-item" onclick="showPage(&#39;hospitality&#39;)"><i class="fas fa-hotel"></i> Hospitality</div>
+                <div class="nav-item" onclick="showPage(&#39;global&#39;)"><i class="fas fa-globe"></i> Global Ops</div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">STRATEGIC</div>
+                <div class="nav-item" onclick="showPage(&#39;investments&#39;)"><i class="fas fa-chart-pie"></i> Investments</div>
+                <div class="nav-item" onclick="showPage(&#39;esg&#39;)"><i class="fas fa-leaf"></i> ESG</div>
+                <div class="nav-item" onclick="showPage(&#39;competition&#39;)"><i class="fas fa-trophy"></i> Competition</div>
+            </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <div class="header-title" id="pageTitle">Executive Dashboard</div>
+                        <div class="header-subtitle">Real-time strategic intelligence and operational metrics</div>
+                    </div>
+                    <div class="header-controls">
+                        <button class="btn" onclick="alert(&#39;📊 Exporting Executive Summary...&#39;)"><i class="fas fa-download"></i> Export</button>
+                        <button class="btn" onclick="alert(&#39;📄 Generating Board Report...&#39;)"><i class="fas fa-print"></i> Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <!-- DASHBOARD PAGE -->
+                <div id="dashboard" class="page active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Total Companies</div><div class="kpi-value">47</div><div class="kpi-change">↑ +3 YoY</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Countries Operating</div><div class="kpi-value">18</div><div class="kpi-change">↑ MENA Leader</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Employees</div><div class="kpi-value">24.2K</div><div class="kpi-change">↑ +12% Growth</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Annual Revenue</div><div class="kpi-value">$4.8B</div><div class="kpi-change">↑ +18% vs 2022</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Active Projects</div><div class="kpi-value">156</div><div class="kpi-change">↑ $89B Pipeline</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Market Value</div><div class="kpi-value">$42.5B</div><div class="kpi-change">↑ +24% Growth</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Revenue Evolution (5 Years)</div>
+                            <div class="chart-wrapper"><canvas id="revenueChart" width="1084" height="640" style="display: block; box-sizing: border-box; height: 320px; width: 542px;"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Sector Distribution</div>
+                            <div class="chart-wrapper"><canvas id="sectorChart" width="1084" height="640" style="display: block; box-sizing: border-box; height: 320px; width: 542px;"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="chart-title">Strategic Divisions Performance</div>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Division</th><th>Revenue ($B)</th><th>Growth</th><th>Market Position</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Energy &amp; Utilities</strong></td><td class="stat-gold">$1.8B</td><td class="stat-green">+22%</td><td>#1 MENA</td><td><span class="badge badge-active">EXPANDING</span></td></tr>
+                                <tr><td><strong>Construction</strong></td><td class="stat-gold">$1.2B</td><td class="stat-green">+19%</td><td>#2 Regional</td><td><span class="badge badge-active">ON TRACK</span></td></tr>
+                                <tr><td><strong>Real Estate</strong></td><td class="stat-gold">$890M</td><td class="stat-green">+15%</td><td>#1 Luxury</td><td><span class="badge badge-active">SCALING</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ENERGY PAGE -->
+                <div id="energy" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Generation Capacity</div><div class="kpi-value">18.5</div><div class="kpi-change">GW</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Renewable Energy</div><div class="kpi-value">4.2</div><div class="kpi-change">GW (22%)</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Oil &amp; Gas Assets</div><div class="kpi-value">12</div><div class="kpi-change">Fields</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Transmission Network</div><div class="kpi-value">8.2K</div><div class="kpi-change">Miles</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Energy Generation by Type</div>
+                            <div class="chart-wrapper"><canvas id="energyChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Capacity Expansion Plan</div>
+                            <div class="chart-wrapper"><canvas id="expansionChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONSTRUCTION PAGE -->
+                <div id="construction" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Mega Projects</div><div class="kpi-value">28</div><div class="kpi-change">$45B Value</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Infrastructure Delivered</div><div class="kpi-value">327</div><div class="kpi-change">Projects</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Current Execution</div><div class="kpi-value">$8.9B</div><div class="kpi-change">Active</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Project Completion</div><div class="kpi-value">94%</div><div class="kpi-change">On-time</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Project Pipeline Status</div>
+                            <div class="chart-wrapper"><canvas id="constructionChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Budget vs Execution</div>
+                            <div class="chart-wrapper"><canvas id="budgetChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REAL ESTATE PAGE -->
+                <div id="real-estate" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Portfolio Value</div><div class="kpi-value">$18.9B</div><div class="kpi-change">Premium</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Luxury Developments</div><div class="kpi-value">42</div><div class="kpi-change">Active</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Occupancy Rate</div><div class="kpi-value">94%</div><div class="kpi-change">↑ +4%</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Commercial Space</div><div class="kpi-value">5.2M</div><div class="kpi-change">Sq.M</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Portfolio Composition</div>
+                            <div class="chart-wrapper"><canvas id="portfolioChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Revenue by Asset Class</div>
+                            <div class="chart-wrapper"><canvas id="assetChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TELECOM PAGE -->
+                <div id="telecom" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Network Coverage</div><div class="kpi-value">99.2%</div><div class="kpi-change">Population</div></div>
+                        <div class="kpi-card"><div class="kpi-label">5G Rollout</div><div class="kpi-value">78%</div><div class="kpi-change">Cities</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Subscribers</div><div class="kpi-value">8.4M</div><div class="kpi-change">↑ +14%</div></div>
+                        <div class="kpi-card"><div class="kpi-label">ARPU</div><div class="kpi-value">$62</div><div class="kpi-change">Monthly</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Subscriber Growth</div>
+                            <div class="chart-wrapper"><canvas id="subscriberChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Network Investment</div>
+                            <div class="chart-wrapper"><canvas id="networkChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AGRICULTURE PAGE -->
+                <div id="agriculture" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Land Holdings</div><div class="kpi-value">485K</div><div class="kpi-change">Hectares</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Annual Production</div><div class="kpi-value">2.1M</div><div class="kpi-change">Tonnes</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Food Security</div><div class="kpi-value">94/100</div><div class="kpi-change">Score</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Export Revenue</div><div class="kpi-value">$320M</div><div class="kpi-change">↑ +18%</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Production Mix</div>
+                            <div class="chart-wrapper"><canvas id="productionChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Export Markets</div>
+                            <div class="chart-wrapper"><canvas id="exportsChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOSPITALITY PAGE -->
+                <div id="hospitality" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Hotels &amp; Resorts</div><div class="kpi-value">18</div><div class="kpi-change">50K+ Rooms</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Annual Guests</div><div class="kpi-value">4.2M</div><div class="kpi-change">↑ +22%</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Occupancy Rate</div><div class="kpi-value">88%</div><div class="kpi-change">Leading</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Average Rating</div><div class="kpi-value">4.8/5.0</div><div class="kpi-change">★★★★★</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Revenue by Property</div>
+                            <div class="chart-wrapper"><canvas id="propertyChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Occupancy Trends</div>
+                            <div class="chart-wrapper"><canvas id="occupancyChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GLOBAL OPS PAGE -->
+                <div id="global" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Regional Offices</div><div class="kpi-value">24</div><div class="kpi-change">6 Continents</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Infrastructure</div><div class="kpi-value">842</div><div class="kpi-change">Completed</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Global Presence</div><div class="kpi-value">18</div><div class="kpi-change">Countries</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Investment Pipeline</div><div class="kpi-value">$89B</div><div class="kpi-change">2024-2028</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Global Presence by Region</div>
+                            <div class="chart-wrapper"><canvas id="globalChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Investment Pipeline</div>
+                            <div class="chart-wrapper"><canvas id="pipelineChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INVESTMENTS PAGE -->
+                <div id="investments" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Active Investments</div><div class="kpi-value">124</div><div class="kpi-change">Global</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Investment Value</div><div class="kpi-value">$52.8B</div><div class="kpi-change">↑ +14%</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Portfolio Return</div><div class="kpi-value">18.2%</div><div class="kpi-change">YoY</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Future Pipeline</div><div class="kpi-value">$89B</div><div class="kpi-change">2024-2028</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Investment Distribution</div>
+                            <div class="chart-wrapper"><canvas id="investmentChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Growth Outlook</div>
+                            <div class="chart-wrapper"><canvas id="growthChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESG PAGE -->
+                <div id="esg" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">ESG Score</div><div class="kpi-value">82/100</div><div class="kpi-change">Leader</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Carbon Neutral</div><div class="kpi-value">2030</div><div class="kpi-change">Target</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Renewable</div><div class="kpi-value">34%</div><div class="kpi-change">Target 50%</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Women Leaders</div><div class="kpi-value">42%</div><div class="kpi-change">Workforce</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">ESG Performance</div>
+                            <div class="chart-wrapper"><canvas id="esgChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Sustainability Progress</div>
+                            <div class="chart-wrapper"><canvas id="sustainChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPETITION PAGE -->
+                <div id="competition" class="page">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><div class="kpi-label">Market Position</div><div class="kpi-value">#1</div><div class="kpi-change">MENA</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Revenue Advantage</div><div class="kpi-value">+34%</div><div class="kpi-change">vs Avg</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Growth Rate</div><div class="kpi-value">18%</div><div class="kpi-change">vs 8%</div></div>
+                        <div class="kpi-card"><div class="kpi-label">Market Share</div><div class="kpi-value">22%</div><div class="kpi-change">Diversified</div></div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-title">Competitive Revenue Comparison</div>
+                            <div class="chart-wrapper"><canvas id="competitorChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-title">Market Share by Sector</div>
+                            <div class="chart-wrapper"><canvas id="marketChart" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" width="0"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store all chart instances
+        let allCharts = {};
+
+        // Initialize all charts immediately on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            initAllCharts();
+        });
+
+        function initAllCharts() {
+            const chartConfig = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#b8bcc4', font: { size: 12 } } }
+                }
+            };
+
+            // DASHBOARD CHARTS
+            if (document.getElementById('revenueChart')) {
+                allCharts.revenue = new Chart(document.getElementById('revenueChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['2019', '2020', '2021', '2022', '2023'],
+                        datasets: [{
+                            label: 'Annual Revenue ($B)',
+                            data: [2.1, 2.4, 3.2, 4.1, 4.8],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 6,
+                            pointBackgroundColor: '#d4af37'
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('sectorChart')) {
+                allCharts.sector = new Chart(document.getElementById('sectorChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Energy', 'Construction', 'Real Estate', 'Telecom', 'Agriculture', 'Hospitality'],
+                        datasets: [{
+                            data: [37, 25, 18, 7, 12, 1],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#8a8f96', '#10b981', '#ef4444']
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+
+            // ENERGY CHARTS
+            if (document.getElementById('energyChart')) {
+                allCharts.energy = new Chart(document.getElementById('energyChart'), {
+                    type: 'radar',
+                    data: {
+                        labels: ['Gas', 'Nuclear', 'Solar', 'Wind', 'Hydro', 'Other'],
+                        datasets: [{
+                            label: 'Generation Capacity (GW)',
+                            data: [9.5, 3.2, 2.1, 1.8, 1.2, 0.7],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                            borderWidth: 2,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#d4af37'
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+
+            if (document.getElementById('expansionChart')) {
+                allCharts.expansion = new Chart(document.getElementById('expansionChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['2024', '2025', '2026', '2027', '2028'],
+                        datasets: [{
+                            label: 'Capacity Growth (GW)',
+                            data: [18.5, 20.2, 23.4, 26.8, 30.1],
+                            backgroundColor: '#00a8a8'
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // CONSTRUCTION CHARTS
+            if (document.getElementById('constructionChart')) {
+                allCharts.construction = new Chart(document.getElementById('constructionChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Planning', 'Design', 'Execution', 'Closeout', 'Completed'],
+                        datasets: [{
+                            label: 'Projects (#)',
+                            data: [12, 18, 45, 28, 53],
+                            backgroundColor: ['#ef4444', '#f97316', '#eab308', '#84cc16', '#10b981']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('budgetChart')) {
+                allCharts.budget = new Chart(document.getElementById('budgetChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                        datasets: [
+                            {
+                                label: 'Budget',
+                                data: [2.2, 2.2, 2.3, 2.2],
+                                borderColor: '#8a8f96',
+                                borderDash: [5, 5],
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'Actual',
+                                data: [2.0, 2.1, 2.2, 2.4],
+                                borderColor: '#d4af37',
+                                borderWidth: 3,
+                                fill: false
+                            }
+                        ]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // REAL ESTATE CHARTS
+            if (document.getElementById('portfolioChart')) {
+                allCharts.portfolio = new Chart(document.getElementById('portfolioChart'), {
+                    type: 'pie',
+                    data: {
+                        labels: ['Residential', 'Commercial', 'Hospitality', 'Mixed-Use', 'Industrial'],
+                        datasets: [{
+                            data: [35, 28, 18, 15, 4],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96']
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+
+            if (document.getElementById('assetChart')) {
+                allCharts.asset = new Chart(document.getElementById('assetChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                        datasets: [{
+                            label: 'Revenue ($B)',
+                            data: [0.85, 0.92, 1.05, 1.18],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // TELECOM CHARTS
+            if (document.getElementById('subscriberChart')) {
+                allCharts.subscriber = new Chart(document.getElementById('subscriberChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                        datasets: [{
+                            label: 'Subscribers (Millions)',
+                            data: [4.2, 5.1, 6.2, 7.3, 8.4, 9.2],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 6,
+                            pointBackgroundColor: '#d4af37'
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('networkChart')) {
+                allCharts.network = new Chart(document.getElementById('networkChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['5G Network', '4G Upgrade', 'Cloud Infra', 'AI Services'],
+                        datasets: [{
+                            label: 'Investment ($B)',
+                            data: [2.4, 0.85, 0.85, 0.42],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            // AGRICULTURE CHARTS
+            if (document.getElementById('productionChart')) {
+                allCharts.production = new Chart(document.getElementById('productionChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Vegetables', 'Fruits', 'Grains', 'Livestock', 'Dairy'],
+                        datasets: [{
+                            data: [28, 24, 22, 18, 8],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96']
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+
+            if (document.getElementById('exportsChart')) {
+                allCharts.exports = new Chart(document.getElementById('exportsChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['EU', 'Asia', 'Americas', 'Africa', 'Middle East'],
+                        datasets: [{
+                            label: 'Export Revenue ($B)',
+                            data: [0.1, 0.09, 0.06, 0.05, 0.02],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        indexAxis: 'y',
+                        scales: {
+                            x: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            y: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            // HOSPITALITY CHARTS
+            if (document.getElementById('propertyChart')) {
+                allCharts.property = new Chart(document.getElementById('propertyChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Lusail Resort', 'Arabian Pearls', 'Desert Oasis', 'Coastal Haven', 'Others'],
+                        datasets: [{
+                            label: 'Revenue ($M)',
+                            data: [320, 245, 180, 125, 380],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('occupancyChart')) {
+                allCharts.occupancy = new Chart(document.getElementById('occupancyChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                        datasets: [{
+                            label: 'Occupancy (%)',
+                            data: [82, 85, 92, 92],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 6,
+                            pointBackgroundColor: '#d4af37'
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { min: 75, max: 100, ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // GLOBAL OPS CHARTS
+            if (document.getElementById('globalChart')) {
+                allCharts.global = new Chart(document.getElementById('globalChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['MENA', 'Asia', 'Europe', 'Americas', 'Africa'],
+                        datasets: [{
+                            label: 'Operations ($B)',
+                            data: [2.4, 1.2, 0.8, 0.3, 0.1],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        indexAxis: 'y',
+                        scales: {
+                            x: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            y: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('pipelineChart')) {
+                allCharts.pipeline = new Chart(document.getElementById('pipelineChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['2024', '2025', '2026', '2027', '2028'],
+                        datasets: [{
+                            label: 'Investment Pipeline ($B)',
+                            data: [8.9, 12.5, 18.3, 24.8, 24.5],
+                            backgroundColor: '#00a8a8'
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // INVESTMENT CHARTS
+            if (document.getElementById('investmentChart')) {
+                allCharts.investment = new Chart(document.getElementById('investmentChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Energy', 'Infrastructure', 'Technology', 'Real Estate', 'Financial'],
+                        datasets: [{
+                            data: [32, 28, 18, 15, 7],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96']
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+
+            if (document.getElementById('growthChart')) {
+                allCharts.growth = new Chart(document.getElementById('growthChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['2024', '2025', '2026', '2027', '2028'],
+                        datasets: [{
+                            label: 'Projected Growth (%)',
+                            data: [18, 22, 24, 26, 25],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#10b981'
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // ESG CHARTS
+            if (document.getElementById('esgChart')) {
+                allCharts.esg = new Chart(document.getElementById('esgChart'), {
+                    type: 'radar',
+                    data: {
+                        labels: ['Environmental', 'Social', 'Governance', 'Community', 'Innovation'],
+                        datasets: [{
+                            label: 'ESG Score',
+                            data: [85, 78, 88, 81, 82],
+                            borderColor: '#d4af37',
+                            backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                            borderWidth: 2,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#d4af37'
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+
+            if (document.getElementById('sustainChart')) {
+                allCharts.sustain = new Chart(document.getElementById('sustainChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Solar Expansion', 'Water Recycling', 'Circular Economy', 'Carbon Offset'],
+                        datasets: [{
+                            label: 'Investment ($B)',
+                            data: [5.2, 0.89, 0.42, 0.38],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            // COMPETITION CHARTS
+            if (document.getElementById('competitorChart')) {
+                allCharts.competitor = new Chart(document.getElementById('competitorChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['PIH', 'Competitor A', 'Competitor B', 'Competitor C'],
+                        datasets: [{
+                            label: 'Revenue ($B)',
+                            data: [4.8, 3.2, 2.8, 2.1],
+                            backgroundColor: ['#d4af37', '#1a3a52', '#8a8f96', '#8a8f96']
+                        }]
+                    },
+                    options: {
+                        ...chartConfig,
+                        scales: {
+                            y: { ticks: { color: '#8a8f96' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#8a8f96' } }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('marketChart')) {
+                allCharts.market = new Chart(document.getElementById('marketChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Energy', 'Construction', 'Real Estate', 'Telecom', 'Agriculture', 'Hospitality'],
+                        datasets: [{
+                            data: [28, 24, 22, 18, 8, 0],
+                            backgroundColor: ['#d4af37', '#00a8a8', '#1a3a52', '#10b981', '#8a8f96', '#ef4444']
+                        }]
+                    },
+                    options: chartConfig
+                });
+            }
+        }
+
+        // PAGE NAVIGATION
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+
+            const titles = {
+                dashboard: 'Executive Dashboard',
+                energy: 'Energy Intelligence',
+                construction: 'Construction & Infrastructure',
+                'real-estate': 'Real Estate Portfolio',
+                telecom: 'Telecommunications',
+                agriculture: 'Agriculture & Food Security',
+                hospitality: 'Hospitality & Lifestyle',
+                global: 'Global Operations',
+                investments: 'Strategic Investments',
+                esg: 'Sustainability & ESG',
+                competition: 'Competitive Intelligence'
+            };
+
+            document.getElementById('pageTitle').textContent = titles[pageId] || 'Dashboard';
+        }
+
+        // Resize charts on window resize
+        window.addEventListener('resize', function() {
+            Object.values(allCharts).forEach(chart => {
+                if (chart) chart.resize();
+            });
+        });
+    </script>
+
+
+</body></html>
